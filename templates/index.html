@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Student Performance Predictor</title>
+    <style>
+      body {
+        font-family: Arial;
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+      }
+      input {
+        margin: 5px;
+        padding: 8px;
+        width: 200px;
+      }
+      button {
+        padding: 10px 20px;
+        background: #4caf50;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      .result {
+        background: #f0f0f0;
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>🎓 Student Performance Predictor</h2>
+
+    <form action="/predict" method="POST">
+      <!-- Add type="number" and required attribute -->
+      Attendance (%):
+      <input
+        type="number"
+        name="Attendance"
+        min="0"
+        max="100"
+        step="0.1"
+        required
+      /><br /><br />
+
+      Assignment (marks):
+      <input
+        type="number"
+        name="Assignment"
+        min="0"
+        max="100"
+        step="0.1"
+        required
+      /><br /><br />
+
+      Internal (marks):
+      <input
+        type="number"
+        name="Internal"
+        min="0"
+        max="100"
+        step="0.1"
+        required
+      /><br /><br />
+
+      Study Hours:
+      <input
+        type="number"
+        name="StudyHours"
+        min="0"
+        step="0.5"
+        required
+      /><br /><br />
+
+      Previous GPA:
+      <input
+        type="number"
+        name="PreviousGPA"
+        min="0"
+        max="10"
+        step="0.01"
+        required
+      /><br /><br />
+
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if marks %}
+    <div class="result">
+      <h3>📊 Prediction Results:</h3>
+      <p><strong>Predicted Marks:</strong> {{ marks }}</p>
+      <p><strong>Result:</strong> {{ result }}</p>
+      <p><strong>Grade:</strong> {{ grade }}</p>
+    </div>
+    {% endif %}
+  </body>
+</html>
